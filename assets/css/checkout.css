@@ -1,0 +1,28 @@
+/* Payment method label: classic shortcode checkout */
+.payment_method_cryptonly label img {
+	max-height: 24px;
+	width: auto;
+	vertical-align: middle;
+	margin-right: 0.5em;
+}
+
+/* Payment method label: WooCommerce Blocks checkout */
+.cryptonly-payment-method-label {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5em;
+}
+
+.cryptonly-payment-method-label .cryptonly-payment-icon {
+	max-height: 24px;
+	width: auto;
+	flex-shrink: 0;
+}
+
+.cryptonly-continue-payment {
+	margin: 1em 0;
+}
+
+.cryptonly-continue-payment .cryptonly-resume-payment-button {
+	display: inline-block;
+}

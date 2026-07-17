@@ -1,0 +1,333 @@
+# Copyright (C) 2026 Cryptonly
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Cryptonly - Crypto Payment Gateway for WooCommerce 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/cryptonly-crypto-payment-gateway-for-woocommerce\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-06-20T08:57:41+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: cryptonly-crypto-payment-gateway-for-woocommerce\n"
+
+#. Plugin Name of the plugin
+#: cryptonly-crypto-payment-gateway-for-woocommerce.php
+msgid "Cryptonly - Crypto Payment Gateway for WooCommerce"
+msgstr ""
+
+#. Plugin URI of the plugin
+#. Author URI of the plugin
+#: cryptonly-crypto-payment-gateway-for-woocommerce.php
+msgid "https://cryptonly.net"
+msgstr ""
+
+#. Description of the plugin
+#: cryptonly-crypto-payment-gateway-for-woocommerce.php
+#: includes/class-wc-gateway-cryptonly.php:138
+msgid "Accept Bitcoin, Ethereum, USDT and other cryptocurrencies in WooCommerce using Cryptonly Crypto Payment Gateway"
+msgstr ""
+
+#. Author of the plugin
+#: cryptonly-crypto-payment-gateway-for-woocommerce.php
+#: includes/class-wc-gateway-cryptonly.php:137
+msgid "Cryptonly"
+msgstr ""
+
+#: cryptonly-crypto-payment-gateway-for-woocommerce.php:28
+msgid "Cryptonly for WooCommerce requires PHP 7.4 or higher."
+msgstr ""
+
+#: cryptonly-crypto-payment-gateway-for-woocommerce.php:177
+msgid "Configure"
+msgstr ""
+
+#: includes/class-cryptonly-api-client.php:178
+msgid "Invalid response from Cryptonly API."
+msgstr ""
+
+#. translators: %d: HTTP status code
+#: includes/class-cryptonly-api-client.php:223
+#, php-format
+msgid "Cryptonly API request failed (HTTP %d)."
+msgstr ""
+
+#: includes/class-cryptonly-webhook.php:282
+msgid "Cryptonly payment received but amount/currency validation failed. Please review."
+msgstr ""
+
+#: includes/class-cryptonly-webhook.php:295
+msgid "Cryptonly payment completed."
+msgstr ""
+
+#: includes/class-cryptonly-webhook.php:300
+msgid "Cryptonly invoice partially paid."
+msgstr ""
+
+#: includes/class-cryptonly-webhook.php:304
+msgid "Cryptonly invoice status updated."
+msgstr ""
+
+#. translators: %s: invoice status
+#: includes/class-cryptonly-webhook.php:396
+#, php-format
+msgid "Cryptonly invoice status: %s"
+msgstr ""
+
+#. translators: %s: cryptocurrency code
+#: includes/class-cryptonly-webhook.php:404
+#, php-format
+msgid "Crypto: %s"
+msgstr ""
+
+#. translators: %s: crypto amount received
+#: includes/class-cryptonly-webhook.php:412
+#, php-format
+msgid "Received: %s"
+msgstr ""
+
+#. translators: %s: transaction hash
+#: includes/class-cryptonly-webhook.php:420
+#, php-format
+msgid "Tx: %s"
+msgstr ""
+
+#: includes/class-wc-gateway-cryptonly.php:150
+#: includes/class-wc-gateway-cryptonly.php:1092
+#: includes/settings-fields.php:94
+msgid "Complete payment"
+msgstr ""
+
+#. translators: %s: store currency code
+#: includes/class-wc-gateway-cryptonly.php:239
+#, php-format
+msgid "Cryptonly does not list your store currency (%s) as a supported fiat currency. Invoices may be rejected at checkout."
+msgstr ""
+
+#: includes/class-wc-gateway-cryptonly.php:291
+msgid "Order ID prefix must not end with a digit."
+msgstr ""
+
+#: includes/class-wc-gateway-cryptonly.php:314
+msgid "Public site URL must be a valid HTTPS URL with a public domain."
+msgstr ""
+
+#: includes/class-wc-gateway-cryptonly.php:438
+msgid "Cryptonly requires public HTTPS URLs for webhooks and return links. Set Public site URL to your public HTTPS domain, or update the WordPress site URL."
+msgstr ""
+
+#: includes/class-wc-gateway-cryptonly.php:499
+msgid "Order not found."
+msgstr ""
+
+#: includes/class-wc-gateway-cryptonly.php:506
+#: includes/class-wc-gateway-cryptonly.php:575
+msgid "Cryptonly is not configured."
+msgstr ""
+
+#: includes/class-wc-gateway-cryptonly.php:543
+msgid "Unable to start Cryptonly payment. Please try again or choose another payment method."
+msgstr ""
+
+#: includes/class-wc-gateway-cryptonly.php:552
+msgid "Unable to start Cryptonly payment. Please try again."
+msgstr ""
+
+#: includes/class-wc-gateway-cryptonly.php:584
+msgid "Existing Cryptonly hosted invoice could not be retrieved."
+msgstr ""
+
+#: includes/class-wc-gateway-cryptonly.php:587
+msgid "A Cryptonly payment link already exists for this order but could not be loaded. Please contact support."
+msgstr ""
+
+#: includes/class-wc-gateway-cryptonly.php:605
+msgid "This order already has a finalized Cryptonly hosted invoice."
+msgstr ""
+
+#: includes/class-wc-gateway-cryptonly.php:612
+msgid "A Cryptonly hosted invoice already exists for this order, but the payment link is unavailable. Please contact support."
+msgstr ""
+
+#. translators: %s: order number
+#: includes/class-wc-gateway-cryptonly.php:633
+#, php-format
+msgid "WooCommerce order %s"
+msgstr ""
+
+#: includes/class-wc-gateway-cryptonly.php:698
+msgid "Shipping"
+msgstr ""
+
+#: includes/class-wc-gateway-cryptonly.php:711
+msgid "Fees"
+msgstr ""
+
+#: includes/class-wc-gateway-cryptonly.php:720
+msgid "Tax"
+msgstr ""
+
+#: includes/class-wc-gateway-cryptonly.php:780
+#: includes/class-wc-gateway-cryptonly.php:782
+msgid "Customer redirected to Cryptonly."
+msgstr ""
+
+#. translators: %s: store currency code
+#: includes/class-wc-gateway-cryptonly.php:881
+#, php-format
+msgid "Cryptonly does not support your store currency (%s). Please choose another payment method."
+msgstr ""
+
+#: includes/class-wc-gateway-cryptonly.php:934
+msgid "Cryptonly invoice could not be cancelled automatically."
+msgstr ""
+
+#: includes/class-wc-gateway-cryptonly.php:940
+msgid "Cryptonly invoice cancelled."
+msgstr ""
+
+#: includes/settings-fields.php:16
+msgid "Enable/Disable"
+msgstr ""
+
+#: includes/settings-fields.php:18
+msgid "Enable Cryptonly payments"
+msgstr ""
+
+#: includes/settings-fields.php:22
+msgid "Connection"
+msgstr ""
+
+#: includes/settings-fields.php:26
+msgid "API Key"
+msgstr ""
+
+#: includes/settings-fields.php:28
+msgid "Your Cryptonly account API key (Settings → Security → API keys)."
+msgstr ""
+
+#: includes/settings-fields.php:32
+msgid "Account ID"
+msgstr ""
+
+#: includes/settings-fields.php:34
+msgid "Cryptonly account UUID (Accounts → select account → copy icon)."
+msgstr ""
+
+#: includes/settings-fields.php:38
+msgid "Webhook Signing Key"
+msgstr ""
+
+#: includes/settings-fields.php:40
+msgid "Used to verify incoming Cryptonly webhooks (Settings → Security)."
+msgstr ""
+
+#: includes/settings-fields.php:44
+msgid "Public site URL"
+msgstr ""
+
+#: includes/settings-fields.php:46
+msgid "Optional public HTTPS base URL used for generated webhook and return URLs. Leave empty on public HTTPS stores; set it when the WordPress site URL is local or private."
+msgstr ""
+
+#: includes/settings-fields.php:51
+msgid "Webhook URL"
+msgstr ""
+
+#. translators: %s: webhook endpoint URL
+#: includes/settings-fields.php:55
+#, php-format
+msgid "Preview of the webhook URL sent with each Cryptonly invoice. It must be public HTTPS in production: %s"
+msgstr ""
+
+#: includes/settings-fields.php:60
+msgid "Sandbox Mode"
+msgstr ""
+
+#: includes/settings-fields.php:62
+msgid "Use Cryptonly sandbox API: https://sandbox-merchant.cryptonly.net"
+msgstr ""
+
+#: includes/settings-fields.php:64
+msgid "When enabled, invoice requests use the Cryptonly sandbox API at sandbox-api-merchant.cryptonly.net."
+msgstr ""
+
+#: includes/settings-fields.php:67
+msgid "Customization"
+msgstr ""
+
+#: includes/settings-fields.php:71
+msgid "Title"
+msgstr ""
+
+#: includes/settings-fields.php:73
+msgid "Payment method name shown at checkout."
+msgstr ""
+
+#: includes/settings-fields.php:74
+#: assets/js/blocks.js:27
+msgid "Pay with Cryptonly"
+msgstr ""
+
+#: includes/settings-fields.php:78
+msgid "Description"
+msgstr ""
+
+#: includes/settings-fields.php:80
+msgid "Payment method description shown at checkout."
+msgstr ""
+
+#: includes/settings-fields.php:81
+msgid "Pay securely with cryptocurrency via Cryptonly."
+msgstr ""
+
+#: includes/settings-fields.php:84
+msgid "Instructions"
+msgstr ""
+
+#: includes/settings-fields.php:86
+msgid "Optional text shown with the payment link on the thank-you page and in customer emails for pending or on-hold orders."
+msgstr ""
+
+#: includes/settings-fields.php:91
+msgid "Resume payment button"
+msgstr ""
+
+#: includes/settings-fields.php:93
+msgid "Button text for returning customers to the Cryptonly payment page from the thank-you page, order details, and emails. Leave empty to use the default."
+msgstr ""
+
+#: includes/settings-fields.php:98
+msgid "Advanced"
+msgstr ""
+
+#: includes/settings-fields.php:102
+msgid "Order ID Prefix"
+msgstr ""
+
+#: includes/settings-fields.php:104
+msgid "Prefix for Cryptonly orderId (e.g. WC-1042). Must not end with a digit. Use a unique prefix per store."
+msgstr ""
+
+#: includes/settings-fields.php:109
+msgid "Compatibility Mode"
+msgstr ""
+
+#: includes/settings-fields.php:111
+msgid "Send order total only (skip line items)"
+msgstr ""
+
+#: includes/settings-fields.php:113
+msgid "If enabled, order items will not be displayed on the Cryptonly checkout page."
+msgstr ""
+
+#: includes/settings-fields.php:116
+msgid "Debug Log"
+msgstr ""
+
+#: includes/settings-fields.php:118
+msgid "Log Cryptonly events to WooCommerce → Status → Logs"
+msgstr ""
