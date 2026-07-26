@@ -41,7 +41,7 @@ $this->form_fields = apply_filters(
 		'public_site_url'  => array(
 			'title'       => __( 'Public site URL', 'cryptonly-crypto-payment-gateway-for-woocommerce' ),
 			'type'        => 'text',
-			'description' => __( 'Optional public HTTPS base URL used for generated webhook and return URLs. Leave empty on public HTTPS stores; set it when the WordPress site URL is local or private.', 'cryptonly-crypto-payment-gateway-for-woocommerce' ),
+			'description' => __( 'Optional public HTTPS base URL used for generated webhook and merchant return URLs (return, success, and failed CTAs). Leave empty on public HTTPS stores; set it when the WordPress site URL is local or private.', 'cryptonly-crypto-payment-gateway-for-woocommerce' ),
 			'placeholder' => 'https://your-public-domain.example',
 			'desc_tip'    => true,
 		),

@@ -3,7 +3,7 @@
  * Plugin Name:       Cryptonly - Crypto Payment Gateway for WooCommerce
  * Plugin URI:        https://cryptonly.net/docs/integration/cms-plugins/woocommerce
  * Description:       Accept Bitcoin, Ethereum, USDT and other cryptocurrencies in WooCommerce using Cryptonly Crypto Payment Gateway
- * Version:           1.0.0
+ * Version:           1.1.0
  * Author:            Cryptonly
  * Author URI:        https://cryptonly.net
  * License:           GPL-2.0-or-later
@@ -68,7 +68,7 @@ function cryptonly_wc_json_encode( $data ) {
 	return wp_json_encode( cryptonly_wc_normalize_json_floats( $data ) );
 }
 
-define( 'CRYPTONLY_WC_VERSION', '1.0.0' );
+define( 'CRYPTONLY_WC_VERSION', '1.1.0' );
 define( 'CRYPTONLY_WC_PLUGIN_FILE', __FILE__ );
 define( 'CRYPTONLY_WC_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'CRYPTONLY_WC_PLUGIN_URL', plugin_dir_url( __FILE__ ) );

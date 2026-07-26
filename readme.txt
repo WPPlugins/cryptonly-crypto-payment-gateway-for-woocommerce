@@ -7,7 +7,7 @@ Requires PHP: 7.4
 Requires Plugins: woocommerce
 WC requires at least: 7.1
 WC tested up to: 10.9
-Stable tag: 1.0.0
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -40,11 +40,7 @@ Setup takes minutes: install the plugin, paste your Cryptonly keys, done.
 * HPOS (custom order tables) compatible
 * Available in English, Spanish, German, and Russian
 
-= Requirements =
-
-* A [Cryptonly](https://cryptonly.net) merchant account
-* WooCommerce 7.1+
-* PHP 7.4+
+Cryptonly payment processing is subject to the [Cryptonly Terms of Service](https://cryptonly.net/terms/) and [Privacy Policy](https://cryptonly.net/privacy/).
 
 == Installation ==
 
@@ -53,72 +49,17 @@ Setup takes minutes: install the plugin, paste your Cryptonly keys, done.
 3. Go to **WooCommerce → Settings → Payments → Cryptonly**.
 4. Enter your Cryptonly credentials and save.
 
-== Configuration ==
+= Where to find your credentials =
 
-= Cryptonly merchant dashboard =
+In your Cryptonly merchant dashboard:
 
 1. **API Key** — Settings → Security → API keys
 2. **Account ID** — Accounts → select account → copy icon
 3. **Webhook Signing Key** — Settings → Security
 
-Enter your credentials in **WooCommerce → Settings → Payments → Cryptonly**. Enable **Sandbox Mode** for testnet testing before going live.
+Enable **Sandbox Mode** to test with testnets before going live.
 
-For full settings reference, go-live checklist, and troubleshooting, see the [Documentation](https://cryptonly.net/docs/integration/cms-plugins/woocommerce).
-
-== External services ==
-
-This plugin connects your WooCommerce store to the [Cryptonly](https://cryptonly.net) merchant payment service. A Cryptonly merchant account and explicit configuration of API credentials in **WooCommerce → Settings → Payments → Cryptonly** are required before any external requests are made.
-
-= Domains contacted =
-
-* **Production API:** `https://api-merchant.cryptonly.net`
-* **Sandbox API:** `https://sandbox-api-merchant.cryptonly.net`
-* **Hosted payment pages:** URLs returned in API responses (`paymentPageUrl`) on `*.cryptonly.net`
-
-= When data is sent =
-
-* Creating or fetching a Cryptonly invoice (checkout)
-* Cancelling an invoice when a WooCommerce order is cancelled
-* Loading the supported fiat currency list (cached for one hour in WordPress transients)
-* Receiving signed payment status webhooks from Cryptonly
-
-= Data transmitted to Cryptonly =
-
-* Order identifier, fiat currency, line items or order total, and order description
-* `returnUrl` and `webhookUrl` for your store
-* Optional WooCommerce customer ID
-* API key in the `x-tenant-api-key` HTTP header (server-side only; never exposed to shoppers)
-
-= Data received from Cryptonly =
-
-* Invoice ID, status, and hosted payment page URL
-* Cryptocurrency, amount received, and transaction hash (via webhooks)
-
-= Terms and privacy =
-
-* [Cryptonly Terms of Service](https://cryptonly.net/terms/)
-* [Cryptonly Privacy Policy](https://cryptonly.net/privacy/)
-
-By configuring and enabling this gateway, you authorize the plugin to communicate with Cryptonly on your behalf using the credentials you provide.
-
-== Privacy ==
-
-This plugin stores gateway settings in the WordPress options table (`woocommerce_cryptonly_settings`). Order metadata (`_cryptonly_invoice_id`, `_cryptonly_payment_page_url`, and related keys) is saved on WooCommerce orders for payment tracking and audit purposes.
-
-When **Debug Log** is enabled, diagnostic messages may be written to WooCommerce logs (source: `cryptonly`). Uninstalling the plugin removes gateway settings and cached currency transients but does not delete order metadata or existing log files.
-
-For how Cryptonly processes merchant and payment data, see the Cryptonly privacy policy linked above.
-
-== Translations ==
-
-The plugin is fully translatable (text domain `cryptonly-crypto-payment-gateway-for-woocommerce`). Bundled translations:
-
-* English (source)
-* Spanish (es_ES)
-* German (de_DE)
-* Russian (ru_RU)
-
-To switch language, set the site language in **Settings → General → Site Language** (or the user profile language). Both PHP strings and the block checkout label are translated.
+For the full settings reference, go-live checklist, and troubleshooting, see the [Documentation](https://cryptonly.net/docs/integration/cms-plugins/woocommerce).
 
 == Screenshots ==
 
@@ -152,17 +93,25 @@ Yes. Cryptonly appears as a payment method in the Cart and Checkout blocks when 
 
 = Can I test the complete payment flow before going live? =
 
-Yes. Enable **Sandbox Mode**, place a test order, then either complete payment on the sandbox checkout (testnets only) or use **Simulate payment** on the invoice in the [sandbox merchant dashboard](https://sandbox-merchant.cryptonly.net) to trigger signed webhooks without moving funds. See [Sandbox environment](https://cryptonly.net/docs/guides/sandbox-environment) and [Testing your integration](https://cryptonly.net/docs/guides/testing-your-integration).
+Yes. Enable **Sandbox Mode** and place a test order. You can pay on the test checkout (testnets only) or click **Simulate payment** in the [sandbox merchant dashboard](https://sandbox-merchant.cryptonly.net) to mark the order as paid without sending real funds. See [Sandbox environment](https://cryptonly.net/docs/guides/sandbox-environment) and [Testing your integration](https://cryptonly.net/docs/guides/testing-your-integration).
 
 = What happens if a customer abandons checkout? =
 
-The order stays pending. A **Complete payment** button links to the stored Cryptonly payment page on the thank-you page, order details, and customer emails while the invoice is still payable. Customers can also use **My Account → Orders → Pay**.
+Nothing is lost. The order stays pending, and the customer can finish paying later — a **Complete payment** button appears on the thank-you page, in order emails, and under **My Account → Orders**.
 
 = Can I customize customer-facing text? =
 
 Yes. In **WooCommerce → Settings → Payments → Cryptonly**, set **Title** for the checkout payment method label and **Resume payment button** for the continue-payment link on order pages and emails. Leave a field empty to use the plugin default (translatable via standard WordPress translation tools).
 
+= What languages is the plugin available in? =
+
+English, Spanish (es_ES), German (de_DE), and Russian (ru_RU). The plugin follows your site language (**Settings → General → Site Language**) and is fully translatable (text domain `cryptonly-crypto-payment-gateway-for-woocommerce`).
+
 == Changelog ==
+
+= 1.1.0 =
+* Send successUrl and failedUrl on invoice create (thank-you / order-pay CTAs).
+* returnUrl remains for created / cancelled / expired return links.
 
 = 1.0.0 =
 * Initial release: hosted checkout, webhooks, and sandbox mode.
@@ -173,6 +122,9 @@ Yes. In **WooCommerce → Settings → Payments → Cryptonly**, set **Title** f
 * Spanish, German, and Russian translations included.
 
 == Upgrade Notice ==
+
+= 1.1.0 =
+Adds success and failed merchant return URLs on Cryptonly invoice create.
 
 = 1.0.0 =
 Initial release.

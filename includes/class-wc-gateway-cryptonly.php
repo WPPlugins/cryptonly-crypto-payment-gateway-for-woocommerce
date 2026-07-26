@@ -455,37 +455,67 @@ class WC_Gateway_Cryptonly extends WC_Payment_Gateway {
 	}
 
 	/**
-	 * Return URL for Cryptonly invoice create, using the public base when configured.
+	 * Rewrite a store URL onto the configured public base when it differs from home_url().
+	 *
+	 * @param string $url Absolute store URL.
+	 * @return string
+	 */
+	public function rewrite_url_with_public_base( $url ) {
+		$url         = (string) $url;
+		$public_base = $this->get_public_base_url();
+		$site_base   = untrailingslashit( home_url() );
+
+		if ( $public_base === $site_base ) {
+			return $url;
+		}
+
+		if ( 0 === strpos( $url, $site_base ) ) {
+			return $public_base . substr( $url, strlen( $site_base ) );
+		}
+
+		$path  = wp_parse_url( $url, PHP_URL_PATH );
+		$query = wp_parse_url( $url, PHP_URL_QUERY );
+		$out   = $public_base . ( $path ? $path : '' );
+
+		if ( $query ) {
+			$out .= '?' . $query;
+		}
+
+		return $out;
+	}
+
+	/**
+	 * Return URL for Cryptonly invoice create (`created` / `cancelled` / `expired` CTA).
 	 *
 	 * @param WC_Order $order Order.
 	 * @return string
 	 */
 	public function get_return_url_for_invoice( WC_Order $order ) {
-		$return_url = $this->get_return_url( $order );
-		$public_base = $this->get_public_base_url();
-		$site_base   = untrailingslashit( home_url() );
-
-		if ( $public_base === $site_base ) {
-			return $return_url;
-		}
-
-		if ( 0 === strpos( $return_url, $site_base ) ) {
-			return $public_base . substr( $return_url, strlen( $site_base ) );
-		}
-
-		$path  = wp_parse_url( $return_url, PHP_URL_PATH );
-		$query = wp_parse_url( $return_url, PHP_URL_QUERY );
-		$url   = $public_base . ( $path ? $path : '' );
-
-		if ( $query ) {
-			$url .= '?' . $query;
-		}
-
-		return $url;
+		return $this->rewrite_url_with_public_base( $this->get_return_url( $order ) );
 	}
 
 	/**
-	 * Validate webhook and return URLs before invoice create.
+	 * Success URL for Cryptonly invoice create (`paid` / `overpaid` CTA).
+	 *
+	 * @param WC_Order $order Order.
+	 * @return string
+	 */
+	public function get_success_url_for_invoice( WC_Order $order ) {
+		return $this->rewrite_url_with_public_base( $this->get_return_url( $order ) );
+	}
+
+	/**
+	 * Failed URL for Cryptonly invoice create (`failed` / `suspended` / `partially_paid` CTA).
+	 *
+	 * @param WC_Order $order Order.
+	 * @return string
+	 */
+	public function get_failed_url_for_invoice( WC_Order $order ) {
+		return $this->rewrite_url_with_public_base( $order->get_checkout_payment_url() );
+	}
+
+	/**
+	 * Validate webhook and merchant return URLs before invoice create.
 	 *
 	 * @param WC_Order $order Order.
 	 * @return true|WP_Error
@@ -493,8 +523,15 @@ class WC_Gateway_Cryptonly extends WC_Payment_Gateway {
 	private function validate_invoice_urls( WC_Order $order ) {
 		$webhook_url = $this->get_webhook_url();
 		$return_url  = $this->get_return_url_for_invoice( $order );
+		$success_url = $this->get_success_url_for_invoice( $order );
+		$failed_url  = $this->get_failed_url_for_invoice( $order );
 
-		if ( $this->is_valid_cryptonly_url( $webhook_url ) && $this->is_valid_cryptonly_url( $return_url ) ) {
+		if (
+			$this->is_valid_cryptonly_url( $webhook_url )
+			&& $this->is_valid_cryptonly_url( $return_url )
+			&& $this->is_valid_cryptonly_url( $success_url )
+			&& $this->is_valid_cryptonly_url( $failed_url )
+		) {
 			return true;
 		}
 
@@ -694,6 +731,8 @@ class WC_Gateway_Cryptonly extends WC_Payment_Gateway {
 			'orderId'          => $external_order_id,
 			'number'           => $external_order_id,
 			'returnUrl'        => $this->get_return_url_for_invoice( $order ),
+			'successUrl'       => $this->get_success_url_for_invoice( $order ),
+			'failedUrl'        => $this->get_failed_url_for_invoice( $order ),
 			'webhookUrl'       => $this->get_webhook_url(),
 			'customPayload'    => cryptonly_wc_json_encode(
 				array(
