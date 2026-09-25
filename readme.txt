@@ -2,12 +2,12 @@
 Contributors: cryptonly
 Tags: woocommerce, usdt, crypto payments, payment gateway, bitcoin
 Requires at least: 6.0
-Tested up to: 7.0
+Tested up to: 7.1
 Requires PHP: 7.4
 Requires Plugins: woocommerce
 WC requires at least: 7.1
 WC tested up to: 10.9
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -56,6 +56,8 @@ In your Cryptonly merchant dashboard:
 1. **API Key** — Settings → Security → API keys
 2. **Account ID** — Accounts → select account → copy icon
 3. **Webhook Signing Key** — Settings → Security
+
+The API key needs `invoices.create`, `invoices.list`, `invoices.cancel`, and `currencies.list`.
 
 Enable **Sandbox Mode** to test with testnets before going live.
 
@@ -109,9 +111,12 @@ English, Spanish (es_ES), German (de_DE), and Russian (ru_RU). The plugin follow
 
 == Changelog ==
 
+= 1.1.1 =
+* Tested with WordPress 7.1.
+
 = 1.1.0 =
 * Send successUrl and failedUrl on invoice create (thank-you / order-pay CTAs).
-* returnUrl remains for created / cancelled / expired return links.
+* returnUrl remains for cancelled / expired return links.
 
 = 1.0.0 =
 * Initial release: hosted checkout, webhooks, and sandbox mode.

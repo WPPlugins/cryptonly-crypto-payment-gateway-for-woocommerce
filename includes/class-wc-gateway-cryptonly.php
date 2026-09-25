@@ -485,7 +485,7 @@ class WC_Gateway_Cryptonly extends WC_Payment_Gateway {
 	}
 
 	/**
-	 * Return URL for Cryptonly invoice create (`created` / `cancelled` / `expired` CTA).
+	 * Return URL for Cryptonly invoice create (`cancelled` / `expired` CTA).
 	 *
 	 * @param WC_Order $order Order.
 	 * @return string
