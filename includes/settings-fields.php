@@ -23,19 +23,13 @@ $this->form_fields = apply_filters(
 		'api_key'          => array(
 			'title'       => __( 'API Key', 'cryptonly-crypto-payment-gateway-for-woocommerce' ),
 			'type'        => 'password',
-			'description' => __( 'Your Cryptonly account API key (Settings → Security → API keys).', 'cryptonly-crypto-payment-gateway-for-woocommerce' ),
-			'default'     => '',
-		),
-		'account_id'       => array(
-			'title'       => __( 'Account ID', 'cryptonly-crypto-payment-gateway-for-woocommerce' ),
-			'type'        => 'text',
-			'description' => __( 'Cryptonly account UUID (Accounts → select account → copy icon).', 'cryptonly-crypto-payment-gateway-for-woocommerce' ),
+			'description' => __( 'API key from the account Security settings. The key selects the account.', 'cryptonly-crypto-payment-gateway-for-woocommerce' ),
 			'default'     => '',
 		),
 		'webhook_secret'   => array(
 			'title'       => __( 'Webhook Signing Key', 'cryptonly-crypto-payment-gateway-for-woocommerce' ),
 			'type'        => 'password',
-			'description' => __( 'Used to verify incoming Cryptonly webhooks (Settings → Security).', 'cryptonly-crypto-payment-gateway-for-woocommerce' ),
+			'description' => __( 'Signing key from the same account Security settings. Used to verify incoming Cryptonly webhooks.', 'cryptonly-crypto-payment-gateway-for-woocommerce' ),
 			'default'     => '',
 		),
 		'public_site_url'  => array(

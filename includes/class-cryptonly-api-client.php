@@ -68,13 +68,12 @@ class Cryptonly_Api_Client {
 	/**
 	 * Get invoice by order id or invoice id.
 	 *
-	 * @param string      $account_id Account UUID.
 	 * @param string|null $order_id   Merchant order id.
 	 * @param string|null $invoice_id Invoice UUID.
 	 * @return array|WP_Error Invoice data.
 	 */
-	public function get_invoice( $account_id, $order_id = null, $invoice_id = null ) {
-		$query = array( 'accountId' => $account_id );
+	public function get_invoice( $order_id = null, $invoice_id = null ) {
+		$query = array();
 
 		if ( $invoice_id ) {
 			$query['id'] = $invoice_id;
@@ -90,13 +89,12 @@ class Cryptonly_Api_Client {
 	/**
 	 * Cancel an invoice.
 	 *
-	 * @param string      $account_id Account UUID.
 	 * @param string|null $order_id   Merchant order id.
 	 * @param string|null $invoice_id Invoice UUID.
 	 * @return true|WP_Error
 	 */
-	public function cancel_invoice( $account_id, $order_id = null, $invoice_id = null ) {
-		$query = array( 'accountId' => $account_id );
+	public function cancel_invoice( $order_id = null, $invoice_id = null ) {
+		$query = array();
 
 		if ( $invoice_id ) {
 			$query['id'] = $invoice_id;

@@ -27,13 +27,6 @@ class WC_Gateway_Cryptonly extends WC_Payment_Gateway {
 	public $api_key;
 
 	/**
-	 * Account ID.
-	 *
-	 * @var string
-	 */
-	public $account_id;
-
-	/**
 	 * Webhook signing secret.
 	 *
 	 * @var string
@@ -150,7 +143,6 @@ class WC_Gateway_Cryptonly extends WC_Payment_Gateway {
 			__( 'Complete payment', 'cryptonly-crypto-payment-gateway-for-woocommerce' )
 		);
 		$this->api_key          = $this->get_option( 'api_key' );
-		$this->account_id       = $this->get_option( 'account_id' );
 		$this->webhook_secret   = $this->get_option( 'webhook_secret' );
 		$this->public_site_url  = $this->get_option( 'public_site_url', '' );
 		$this->sandbox          = 'yes' === $this->get_option( 'sandbox' );
@@ -192,7 +184,7 @@ class WC_Gateway_Cryptonly extends WC_Payment_Gateway {
 	 * @return bool
 	 */
 	public function is_valid_for_use() {
-		return ! empty( $this->api_key ) && ! empty( $this->account_id ) && ! empty( $this->webhook_secret );
+		return ! empty( $this->api_key ) && ! empty( $this->webhook_secret );
 	}
 
 	/**
@@ -678,7 +670,7 @@ class WC_Gateway_Cryptonly extends WC_Payment_Gateway {
 			return array( 'result' => 'failure' );
 		}
 
-		$existing = $client->get_invoice( $this->account_id, $external_order_id );
+		$existing = $client->get_invoice( $external_order_id );
 
 		if ( is_wp_error( $existing ) ) {
 			$this->log( 'Failed to fetch existing invoice: ' . $existing->get_error_message(), 'error' );
@@ -726,7 +718,6 @@ class WC_Gateway_Cryptonly extends WC_Payment_Gateway {
 	 */
 	private function build_invoice_payload( WC_Order $order, $external_order_id ) {
 		$payload = array(
-			'accountId'        => $this->account_id,
 			'fiatCurrencyCode' => $order->get_currency(),
 			'orderId'          => $external_order_id,
 			'number'           => $external_order_id,
@@ -1060,7 +1051,6 @@ class WC_Gateway_Cryptonly extends WC_Payment_Gateway {
 		}
 
 		$result = $client->cancel_invoice(
-			$this->account_id,
 			$external_order_id ? $external_order_id : null,
 			$invoice_id ? $invoice_id : null
 		);
