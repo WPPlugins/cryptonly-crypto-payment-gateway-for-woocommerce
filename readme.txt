@@ -2,12 +2,12 @@
 Contributors: cryptonly
 Tags: woocommerce, usdt, crypto payments, payment gateway, bitcoin
 Requires at least: 6.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
 Requires Plugins: woocommerce
 WC requires at least: 7.1
-WC tested up to: 10.9
-Stable tag: 1.2.0
+WC tested up to: 11.3
+Stable tag: 1.2.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -15,7 +15,7 @@ Accept Bitcoin, Ethereum, USDT, and other cryptocurrencies in your WooCommerce s
 
 == Description ==
 
-[Website](https://cryptonly.net) | [Live Demo](https://woocommerce-demo.cryptonly.net/) | [Documentation](https://cryptonly.net/docs/integration/cms-plugins/woocommerce)
+[Website](https://cryptonly.net) | [Live Demo](https://woocommerce-demo.cryptonly.net/) | [Documentation](https://docs.cryptonly.net/integration/plugins/woocommerce/)
 
 Let your customers pay with Bitcoin, Ethereum, USDT, and other cryptocurrencies — no crypto experience needed on your side.
 
@@ -60,7 +60,7 @@ The API key needs `invoices.create`, `invoices.list`, `invoices.cancel`, and `cu
 
 Enable **Sandbox Mode** to test with testnets before going live.
 
-For the full settings reference, go-live checklist, and troubleshooting, see the [Documentation](https://cryptonly.net/docs/integration/cms-plugins/woocommerce).
+For the full settings reference, go-live checklist, and troubleshooting, see the [Documentation](https://docs.cryptonly.net/integration/plugins/woocommerce/).
 
 == Screenshots ==
 
@@ -94,7 +94,7 @@ Yes. Cryptonly appears as a payment method in the Cart and Checkout blocks when 
 
 = Can I test the complete payment flow before going live? =
 
-Yes. Enable **Sandbox Mode** and place a test order. You can pay on the test checkout (testnets only) or click **Simulate payment** in the [sandbox merchant dashboard](https://sandbox-merchant.cryptonly.net) to mark the order as paid without sending real funds. See [Sandbox environment](https://cryptonly.net/docs/guides/sandbox-environment) and [Testing your integration](https://cryptonly.net/docs/guides/testing-your-integration).
+Yes. Enable **Sandbox Mode** and place a test order. You can pay on the test checkout (testnets only) or click **Simulate payment** in the [sandbox merchant dashboard](https://sandbox-merchant.cryptonly.net) to mark the order as paid without sending real funds. See [Sandbox environment](https://docs.cryptonly.net/guides/sandbox-environment/) and [Testing your integration](https://docs.cryptonly.net/guides/testing-your-integration/).
 
 = What happens if a customer abandons checkout? =
 
@@ -109,6 +109,9 @@ Yes. In **WooCommerce → Settings → Payments → Cryptonly**, set **Title** f
 English, Spanish (es_ES), German (de_DE), and Russian (ru_RU). The plugin follows your site language (**Settings → General → Site Language**) and is fully translatable (text domain `cryptonly-crypto-payment-gateway-for-woocommerce`).
 
 == Changelog ==
+
+= 1.2.1 =
+* Documentation links point to docs.cryptonly.net.
 
 = 1.2.0 =
 * The API key selects the merchant account. Account ID is no longer a setting and is no longer sent on invoice requests.
