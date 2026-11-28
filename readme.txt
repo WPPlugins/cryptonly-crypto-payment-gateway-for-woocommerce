@@ -7,7 +7,7 @@ Requires PHP: 7.4
 Requires Plugins: woocommerce
 WC requires at least: 7.1
 WC tested up to: 11.3
-Stable tag: 1.2.1
+Stable tag: 1.2.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -74,7 +74,7 @@ For the full settings reference, go-live checklist, and troubleshooting, see the
 
 = Which cryptocurrencies can my customers pay with? =
 
-Bitcoin, Ethereum, USDT, USDC, BNB, TRX, and other assets enabled in your Cryptonly merchant account. Customers choose the currency and network on the hosted checkout page.
+Bitcoin, Ethereum, USDT, USDC, BNB, TRX, SOL, and other assets enabled in your Cryptonly merchant account. Customers choose the currency and network on the hosted checkout page.
 
 = What are the fees? =
 
@@ -109,6 +109,9 @@ Yes. In **WooCommerce → Settings → Payments → Cryptonly**, set **Title** f
 English, Spanish (es_ES), German (de_DE), and Russian (ru_RU). The plugin follows your site language (**Settings → General → Site Language**) and is fully translatable (text domain `cryptonly-crypto-payment-gateway-for-woocommerce`).
 
 == Changelog ==
+
+= 1.2.2 =
+* Tested with WordPress 7.2 and WooCommerce 11.3.
 
 = 1.2.1 =
 * Documentation links point to docs.cryptonly.net.
